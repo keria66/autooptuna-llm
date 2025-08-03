@@ -1,0 +1,238 @@
+/* static/style.css */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 20px;
+    background-color: #f8f9fa;
+    color: #343a40;
+}
+
+.container {
+    max-width: 900px;
+    margin: 20px auto;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.header-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e9ecef;
+}
+.header-controls h1 {
+    margin-bottom: 0; /* Remove bottom margin from h1 inside flex */
+}
+
+
+h1, h2, h3 {
+    color: #0056b3;
+    margin-top: 0;
+}
+h1 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #495057;
+}
+
+.form-group input[type="file"],
+.form-group input[type="password"] { /* Added password for API key modal */
+    display: block;
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    box-sizing: border-box;
+}
+
+.form-group small {
+    display: block;
+    margin-top: 5px;
+    font-size: 0.85em;
+    color: #6c757d;
+}
+
+button[type="submit"], .modal-save-btn { /* Style for modal save button */
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: 600;
+    transition: background-color 0.2s ease-in-out;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 10px; /* Add some margin for modal button */
+}
+
+button[type="submit"]:hover, .modal-save-btn:hover {
+    background-color: #0056b3;
+}
+
+button[type="submit"]:disabled {
+    background-color: #6c757d;
+    cursor: not-allowed;
+}
+
+.api-key-btn {
+    background-color: #6c757d;
+    color: white;
+    border: none;
+    padding: 10px 18px; /* Slightly larger padding */
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.95em; /* Slightly larger font */
+    font-weight: 500;
+    transition: background-color 0.2s ease-in-out;
+}
+
+.api-key-btn:hover {
+    background-color: #5a6268;
+}
+
+.loading-indicator {
+    text-align: center;
+    margin-top: 25px;
+    padding: 15px;
+    border: 1px dashed #007bff;
+    border-radius: 6px;
+    background-color: #e7f3ff;
+}
+
+.loader {
+    border: 6px solid #e0e0e0;
+    border-top: 6px solid #007bff;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1.2s linear infinite;
+    margin: 15px auto;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.results-area {
+    margin-top: 25px;
+    padding: 20px;
+    background-color: #f1f3f5;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+}
+
+.results-area p { margin-bottom: 10px; }
+.results-area p strong { color: #495057; }
+.message-span { display: inline-block; word-break: break-word; }
+
+.results-area pre {
+    background-color: #ffffff;
+    padding: 12px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    max-height: 350px;
+    overflow-y: auto;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.9em;
+}
+
+.stderr-output {
+    color: #dc3545;
+    background-color: #f8d7da;
+    border-color: #f5c6cb;
+}
+
+.details-section {
+    margin-top: 20px;
+    border: 1px solid #adb5bd;
+    border-radius: 6px;
+    padding: 15px;
+    background-color: #e9ecef;
+}
+.details-section summary {
+    cursor: pointer;
+    font-weight: bold;
+    color: #0056b3;
+    margin-bottom: 10px;
+}
+.details-section summary:hover { text-decoration: underline; }
+
+/* Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.5); /* Darker semi-transparent background */
+    padding-top: 60px; /* Location of the box */
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 5% auto;
+    padding: 25px 30px;
+    border: 1px solid #adb5bd;
+    width: 90%;
+    max-width: 550px; /* Slightly wider modal */
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+    position: relative;
+    animation-name: animatetop; /* Add animation */
+    animation-duration: 0.4s
+}
+
+/* Add Animation */
+@keyframes animatetop {
+  from {top: -300px; opacity: 0}
+  to {top: 0; opacity: 1}
+}
+
+.close-button {
+    color: #777; /* Darker grey for better visibility */
+    float: right;
+    font-size: 32px; /* Larger close button */
+    font-weight: bold;
+    line-height: 1; /* Adjust line height for better vertical alignment */
+    position: absolute;
+    top: 15px; /* Adjust position */
+    right: 20px;
+}
+.close-button:hover, .close-button:focus {
+    color: #333; /* Darker on hover */
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.modal-content h2 { margin-top: 0; color: #0056b3; margin-bottom: 20px; }
+.modal-content p { font-size: 0.95em; margin-bottom: 15px; color: #495057; }
+
+.api-key-status {
+    margin-top: 15px;
+    font-size: 0.9em;
+    font-weight: 500;
+    text-align: center; /* Center status message */
+}

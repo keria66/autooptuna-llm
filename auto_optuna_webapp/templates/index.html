@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>AutoOptuna LLM助手</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+    <div class="header-controls">
+        <h1>LLM 自动化超参数优化平台</h1>
+        <button id="apiKeyBtn" class="api-key-btn">API Key 设置</button>
+    </div>
+
+    <form id="uploadForm">
+        <!-- 添加在上传区域 -->
+        <div class="form-group">
+            <label for="modelProvider">选择模型提供商:</label>
+            <select id="modelProvider" name="modelProvider">
+                <option value="deepseek" selected>DeepSeek Coder</option>
+                <option value="openai">OpenAI GPT-4</option>
+                <option value="gemini">Google Gemini</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="dataFile">上传数据文件（CSV / Excel）:</label>
+            <input type="file" id="dataFile" name="dataFile" required>
+        </div>
+        <div class="form-group">
+            <label for="codeFile">可选：上传模型代码（.py / .txt）:</label>
+            <input type="file" id="codeFile" name="codeFile">
+            <small>模型结构将被保留并用于 Optuna 优化</small>
+        </div>
+        <button type="submit" id="submitBtn">开始优化</button>
+    </form>
+
+    <div id="loadingIndicator" class="loading-indicator" style="display:none;">
+        <div class="loader"></div>
+        <p>LLM正在生成优化脚本，请稍候...</p>
+    </div>
+
+    <div id="resultsArea" class="results-area" style="display:none;">
+        <p><strong>状态:</strong> <span id="status"></span></p>
+        <p><strong>消息:</strong> <span id="message" class="message-span"></span></p>
+
+        <div id="bestParamsSection" style="display:none;">
+            <h3>最佳参数</h3>
+            <pre id="bestParams"></pre>
+        </div>
+
+        <div id="bestValueSection" style="display:none;">
+            <h3>Best Value / Log</h3>
+            <pre id="bestValueLog"></pre>
+        </div>
+
+        <details id="dataSummaryDetails" class="details-section" style="display:none;">
+            <summary>数据摘要</summary>
+            <p><strong>前5行:</strong></p>
+            <pre id="dataHead"></pre>
+            <p><strong>数据 info:</strong></p>
+            <pre id="dataInfo"></pre>
+            <div id="targetInfoSection">
+                <p><strong>目标列:</strong> <span id="targetCol"></span></p>
+                <p><strong>唯一值数:</strong> <span id="targetUniq"></span></p>
+                <p><strong>数据类型:</strong> <span id="targetDtype"></span></p>
+            </div>
+            <div id="targetValCountsSection">
+                <p><strong>目标值分布:</strong></p>
+                <pre id="targetValCounts"></pre>
+            </div>
+        </details>
+
+        <details id="llmInteractionDetails" class="details-section" style="display:none;">
+            <summary>LLM 生成的提示和脚本</summary>
+            <p><strong>提示词内容:</strong></p>
+            <pre id="llmResponse"></pre>
+            <p><strong>提取出的 Python 代码:</strong></p>
+            <pre id="extractedCode"></pre>
+        </details>
+
+        <details id="executionOutputDetails" class="details-section" style="display:none;">
+            <summary>执行输出</summary>
+            <p><strong>stdout:</strong></p>
+            <pre id="stdout"></pre>
+            <p><strong>stderr:</strong></p>
+            <pre id="stderr" class="stderr-output"></pre>
+            <p><strong>返回码:</strong> <span id="returnCode"></span></p>
+        </details>
+    </div>
+</div>
+
+<!-- Modal for API Key -->
+<div id="apiKeyModal" class="modal">
+    <div class="modal-content">
+        <span class="close-button" id="closeApiKeyModal">&times;</span>
+        <h2>设置 API Key</h2>
+        <p>请输入你的 DeepSeek API 密钥：</p>
+        <input type="password" id="apiKeyInput" placeholder="sk-...">
+        <button id="saveApiKeyBtn" class="modal-save-btn">保存</button>
+        <div class="api-key-status" id="apiKeyStatus"></div>
+    </div>
+</div>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
