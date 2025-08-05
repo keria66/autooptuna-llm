@@ -27,8 +27,51 @@
 ## 🚀 快速开始
 
 ### 1️⃣ 安装依赖
-文件默認會在當前的虛擬環境下運行
-"python_exec = sys.executable"
+文件默認會在當前的虛擬環境下運行"python_exec = sys.executable"
+
+如果要啟動本地名為 `venv` 的虛擬環境，請根據你的操作系統選擇對應的指令：
+
+---
+
+### 🪟 Windows：
+
+```bash
+venv\Scripts\activate
+```
+
+成功後你會看到命令行前綴變成 `(venv)`：
+
+```bash
+(venv) E:\your_project_path>
+```
+
+---
+
+### 🍎 macOS / 🐧 Linux：
+
+```bash
+source venv/bin/activate
+```
+
+---
+
+### ✅ 提示啟動成功的標誌：
+
+* 命令行提示符前出現 `(venv)`
+* 安裝 `pip list` 只會顯示虛擬環境中的包
+* 系統變數 `which python`（Linux/mac）或 `where python`（Windows）會指向 `venv` 目錄下的 Python 可執行檔
+
+---
+
+### ❓ 如果沒創建過 `venv`：
+
+你可以這樣創建一個新的虛擬環境：
+
+```bash
+python -m venv venv
+```
+
+然後再用上面的方法啟動即可。
 
 ```bash
 python -m pip install --upgrade pip
